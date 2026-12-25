@@ -54,6 +54,15 @@ class LocalBackdoorTest extends TestCase
         $this->assertAuthenticatedAs($this->second);
     }
 
+    public function test_it_clears_the_session_of_the_previous_user(): void
+    {
+        $this->withSession(['auth.password_confirmed_at' => 1])
+            ->get('/local-backdoor?user=2')
+            ->assertSessionMissing('auth.password_confirmed_at');
+
+        $this->assertAuthenticatedAs($this->second);
+    }
+
     public function test_it_redirects_to_a_path_with_a_query_string(): void
     {
         $this->get('/local-backdoor?redirect='.urlencode('/products/list?page=2&sort=name'))

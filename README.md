@@ -29,7 +29,7 @@ The service provider is auto-discovered. There is nothing to configure.
 | `/local-backdoor?user=jane@example.com` | Logs in the user with this email address |
 | `/local-backdoor?user=2&redirect=/products/list` | Logs in and goes to `/products/list` |
 
-URL-encode `redirect` when the path has its own query string. An unknown user gives a 404. If you are already logged in, you switch to the new user.
+URL-encode `redirect` when the path has its own query string. A `redirect` with a space in it goes to `/`. An unknown user gives a 404. If you are already logged in, you switch to the new user, with a new session.
 
 The package uses the default guard and its user provider. The guard must keep the login in a session.
 

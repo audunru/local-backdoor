@@ -12,7 +12,8 @@ Laravel package that logs in as any user without a password, only in the local e
 2. `GET /local-backdoor` runs `LocalBackdoorController` in the `web` middleware group
 3. The controller gives a 404 when the environment is not `local`, when the host is not a local host, or when the user does not exist
 4. `user` is an email address when it has an `@`, else an id. The default is `1`
-5. `redirect` goes through `enforceSameOrigin()`
+5. The old session is invalidated before the login, so the new user gets no data from it
+6. `redirect` goes through `enforceSameOrigin()`
 
 ## Testing
 

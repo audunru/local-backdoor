@@ -25,7 +25,8 @@ class LocalBackdoorController
 
         abort_if(is_null($user), 404);
 
-        // Also gives the session a new id
+        // The new user must not get the session data of the previous user, such as a confirmed password
+        $request->session()->invalidate();
         Auth::login($user);
 
         $redirect = $request->query('redirect');
